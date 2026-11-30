@@ -1,11 +1,10 @@
 import pandas as pd
 from pandas import ExcelFile
 from Composants import Emetteur, Recepteur
-from typing import cast
 
 from pathlib import Path
 
-DATA_FOLDER = Path("C:/Users/Lucas Pinon/Desktop/Lucas/Projet_LIFI/POC/Optical_Communication_Lifi_POC/BDD")
+DATA_FOLDER = Path("C:/Users/Lucas Pinon/Desktop/machine/bdd")
 FILE_TO_OPEN = DATA_FOLDER / "Liste_composants.ods"
 LIST_COMPONENT = "Liste_composants.ods"
 
@@ -31,21 +30,21 @@ def close_file(file: pd.ExcelFile) -> None:
 
 def get_sheets(file: pd.ExcelFile) -> tuple[pd.DataFrame, pd.DataFrame]:
 
-    sheet_emetteur = cast(
-        pd.DataFrame,
-        file.parse(sheet_name="Emetteur", header=1)
-    )
+    sheet_emetteur = pd.read_excel(
+        file,
+        sheet_name="Emetteur",
+        header=1)
 
-    sheet_recepteur = cast(
-        pd.DataFrame,
-        file.parse(sheet_name="Recepteur", header=1)
-    )
+    sheet_recepteur = pd.read_excel(
+        file,
+        sheet_name="Recepteur",
+        header=1)
 
     return sheet_emetteur, sheet_recepteur
 
 def get_data_sheet(sheet: pd.DataFrame) -> list[dict]:
 
-    active_rows = sheet.dropna(how="all")
+    active_rows = sheet.dropna(how="all").fillna(0)
 
     list_data = []
 
@@ -53,7 +52,7 @@ def get_data_sheet(sheet: pd.DataFrame) -> list[dict]:
         list_data.append(row_data.to_dict())
 
     return list_data
-"""
+
 def create_emetteur(sheet: tuple[pd.DataFrame,pd.DataFrame]) -> list[Emetteur]:
 
     sheet_emetteur = sheet[0]
@@ -66,16 +65,21 @@ def create_emetteur(sheet: tuple[pd.DataFrame,pd.DataFrame]) -> list[Emetteur]:
 
         new_emetteur = Emetteur(
             nom=ligne_actuelle["Reference"],
-            p_optique_mw=ligne_actuelle["P_optique_w"],
-            divergence_parallele_deg=ligne_actuelle["divergence_parallele_deg"],
-            divergence_perpendiculaire_deg=ligne_actuelle["divergence_perpendicualire_deg"],
-            longueur_onde_nm=ligne_actuelle["Lambda"],
-            i_th_ma=ligne_actuelle["Ith"],
-            i_op_ma=ligne_actuelle["iop"],
-            v_op_v=ligne_actuelle["vop"],
-            rise_time_ns=ligne_actuelle["RT"],
-            fall_time_ns=ligne_actuelle["FT"],
-        )
+            composant=ligne_actuelle["Type"],
+            p_optique_mw=ligne_actuelle["P_opt_mW"],
+            p_optique_max_mw=ligne_actuelle["P_opt_max_mW"],
+            modele_propagation=ligne_actuelle["model_propagation"],
+            divergence_parallele_deg=ligne_actuelle["div_parallele_deg"],
+            divergence_perpendiculaire_deg=ligne_actuelle["div_perpendiculaire_deg"],
+            longueur_onde_nm=ligne_actuelle["Lambda_nm"],
+            i_th_ma=ligne_actuelle["Ith_mA"],
+            i_op_ma=ligne_actuelle["Iop_mA"],
+            v_op_v=ligne_actuelle["Vop_V"],
+            rise_time_ns=ligne_actuelle["Rise_time_ns"],
+            fall_time_ns=ligne_actuelle["Fall_time_ns"],
+            intensite_axial_mw_sr=ligne_actuelle["intensite_axial_mw_sr"],
+            demi_angle_deg=ligne_actuelle["demi_angle_deg"],
+            v_op_max_v=ligne_actuelle["Vop_max_V"])
 
         list_emetteur.append(new_emetteur)
 
@@ -98,7 +102,7 @@ def create_recepteur(sheet: tuple[pd.DataFrame,pd.DataFrame]) -> list[Recepteur]
             lambda_min_nm = ligne_actuelle.get("lambda_min_nm"),
             lambda_max_nm = ligne_actuelle.get("lambda_max_nm"),
             lambda_mesure_nm = ligne_actuelle.get("lambda_mesure_nm"),
-            capacite_junction_pf = ligne_actuelle.get("capacité_pf"),
+            capacite_junction_pf = ligne_actuelle.get("capacite_pf"),
             i_dark_na = ligne_actuelle.get("i_dark_na"),
             vr_mesure_v = ligne_actuelle.get("vr_mesure_v"),
             rise_time_ns = ligne_actuelle.get("rise_time_ns"),
@@ -113,19 +117,21 @@ def create_recepteur(sheet: tuple[pd.DataFrame,pd.DataFrame]) -> list[Recepteur]
 def initilisation_composants() -> tuple[list[Emetteur], list[Recepteur]]:
 
     fichier_bdd = load_file(FILE_TO_OPEN)
-    Onglets = get_sheets(fichier_bdd)
+    onglets = get_sheets(fichier_bdd)
 
-    Liste_emetteurs = create_emetteur(Onglets)
-    Liste_recepteurs = create_recepteur(Onglets)
+    liste_emetteurs = create_emetteur(onglets)
+    liste_recepteurs = create_recepteur(onglets)
 
     close_file(fichier_bdd)
 
-    return Liste_emetteurs, Liste_recepteurs
-"""
+    return liste_emetteurs, liste_recepteurs
+
 if __name__ == "__main__":
     list_composant = load_file(LIST_COMPONENT)
     onglets_emetteur= get_sheets(list_composant)
-"""
+
+
+
     emtteurs = create_emetteur(onglets_emetteur)
     recepteurs = create_recepteur(onglets_emetteur)
 
@@ -137,4 +143,3 @@ if __name__ == "__main__":
     print(a)
     print(b)
 
-"""
