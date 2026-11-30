@@ -1,7 +1,18 @@
-# This is a sample Python script.
+from Formule_optique import Formule_optique
+from bdd import reader_ods
 
-# Press Maj+F10 to execute it or replace it with your code.
-# Press Double Shift to search everywhere for classes, files, tool windows, actions, and settings.
+
+
+
+
+
+
+# Dans un 1er temps on va calculé les puissances recues  avec differents modele de propagation
+#Attention : les LED et les lasers doivent utiliser des modèles de propagation différents,
+#et chaque photodiode doit utiliser sa responsivité à la longueur d'onde de l'émetteur.
+
+
+
 
 
 def print_hi(name):

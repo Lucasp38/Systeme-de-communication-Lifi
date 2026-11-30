@@ -127,19 +127,9 @@ def initilisation_composants() -> tuple[list[Emetteur], list[Recepteur]]:
     return liste_emetteurs, liste_recepteurs
 
 if __name__ == "__main__":
-    list_composant = load_file(LIST_COMPONENT)
-    onglets_emetteur= get_sheets(list_composant)
-
-
-
-    emtteurs = create_emetteur(onglets_emetteur)
-    recepteurs = create_recepteur(onglets_emetteur)
-
-    print(emtteurs)
-    print(recepteurs)
 
     a,b=initilisation_composants()
 
-    print(a)
+    print(a[0])
     print(b)
 
