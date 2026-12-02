@@ -28,7 +28,7 @@ def close_file(file: pd.ExcelFile) -> None:
     if file is not None:
         file.close()
 
-def get_sheets(file: pd.ExcelFile) -> tuple[pd.DataFrame, pd.DataFrame]:
+def get_sheets(file: pd.ExcelFile) -> tuple[pd.DataFrame,pd.DataFrame,pd.DataFrame]:
 
     sheet_emetteur = pd.read_excel(
         file,
@@ -40,7 +40,13 @@ def get_sheets(file: pd.ExcelFile) -> tuple[pd.DataFrame, pd.DataFrame]:
         sheet_name="Recepteur",
         header=1)
 
-    return sheet_emetteur, sheet_recepteur
+    sheet_responsivite = pd.read_excel(
+        file,
+        sheet_name="Responsivite",
+        header=0
+    )
+
+    return sheet_emetteur, sheet_recepteur, sheet_responsivite
 
 def get_data_sheet(sheet: pd.DataFrame) -> list[dict]:
 
@@ -53,7 +59,7 @@ def get_data_sheet(sheet: pd.DataFrame) -> list[dict]:
 
     return list_data
 
-def create_emetteur(sheet: tuple[pd.DataFrame,pd.DataFrame]) -> list[Emetteur]:
+def create_emetteur(sheet: tuple[pd.DataFrame,pd.DataFrame,pd.DataFrame]) -> list[Emetteur]:
 
     sheet_emetteur = sheet[0]
     list_emetteur = []
@@ -87,7 +93,7 @@ def create_emetteur(sheet: tuple[pd.DataFrame,pd.DataFrame]) -> list[Emetteur]:
 
     return list_emetteur
 
-def create_recepteur(sheet: tuple[pd.DataFrame,pd.DataFrame]) -> list[Recepteur]:
+def create_recepteur(sheet: tuple[pd.DataFrame,pd.DataFrame,pd.DataFrame]) -> list[Recepteur]:
 
     sheet_recepteur = sheet[1]
     list_recepteur= []
@@ -116,6 +122,12 @@ def create_recepteur(sheet: tuple[pd.DataFrame,pd.DataFrame]) -> list[Recepteur]
 
     return list_recepteur
 
+def get_responsivite(sheet:tuple[pd.DataFrame,pd.DataFrame,pd.DataFrame]):
+
+    sheet_responsivite = sheet[2]
+
+    print(sheet_responsivite)
+
 def initilisation_composants() -> tuple[list[Emetteur], list[Recepteur]]:
 
     fichier_bdd = load_file(FILE_TO_OPEN)
@@ -128,10 +140,21 @@ def initilisation_composants() -> tuple[list[Emetteur], list[Recepteur]]:
 
     return liste_emetteurs, liste_recepteurs
 
+
+
+
+
 if __name__ == "__main__":
 
+    file = load_file(FILE_TO_OPEN)
+    sheet= get_sheets(file)
+    ra = get_responsivite(sheet)
+
+
+    """
     a,b=initilisation_composants()
 
     print(a[0])
     print(b)
 
+    """
