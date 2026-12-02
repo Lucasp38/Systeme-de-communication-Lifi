@@ -90,3 +90,5 @@ def calculer_bande_passante_rc(resistance_ohm, capacite_f):
         raise ValueError("R et C doivent être positives")
 
     return 1 / (2 * math.pi * resistance_ohm * capacite_f)
+
+

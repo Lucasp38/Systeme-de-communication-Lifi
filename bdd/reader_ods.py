@@ -79,7 +79,9 @@ def create_emetteur(sheet: tuple[pd.DataFrame,pd.DataFrame]) -> list[Emetteur]:
             fall_time_ns=ligne_actuelle["Fall_time_ns"],
             intensite_axial_mw_sr=ligne_actuelle["intensite_axial_mw_sr"],
             demi_angle_deg=ligne_actuelle["demi_angle_deg"],
-            v_op_max_v=ligne_actuelle["Vop_max_V"])
+            v_op_max_v=ligne_actuelle["Vop_max_V"],
+            i_op_max_ma=ligne_actuelle["Iop_max_mA"])
+
 
         list_emetteur.append(new_emetteur)
 
@@ -107,7 +109,7 @@ def create_recepteur(sheet: tuple[pd.DataFrame,pd.DataFrame]) -> list[Recepteur]
             vr_mesure_v = ligne_actuelle.get("vr_mesure_v"),
             rise_time_ns = ligne_actuelle.get("rise_time_ns"),
             fall_time_ns = ligne_actuelle.get("fall_time_ns"),
-            frequence_coupure_hz = ligne_actuelle.get("fc_mhz")
+            frequence_coupure_mhz=ligne_actuelle.get("fc_mhz")
         )
 
         list_recepteur.append(new_recepteur)
